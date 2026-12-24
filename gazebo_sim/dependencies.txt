@@ -1,0 +1,9 @@
+=== rh56dfx_description ===
+origin	https://github.com/ookkshirsagar/rh56dfx_description.git (fetch)
+origin	https://github.com/ookkshirsagar/rh56dfx_description.git (push)
+ce567a7 Fix mesh paths, add rendered media and CI
+
+=== ur_description ===
+origin	https://github.com/UniversalRobots/Universal_Robots_ROS2_Description.git (fetch)
+origin	https://github.com/UniversalRobots/Universal_Robots_ROS2_Description.git (push)
+b8de82c Remove Kilted from repo (backport #452) (#453)

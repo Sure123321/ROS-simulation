@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<robot name="tabletop_ur10e_workcell" xmlns:xacro="http://www.ros.org/wiki/xacro">
+<robot name="tabletop_scene" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
   <xacro:include filename="$(find rh56dfx_description)/urdf/rh56dfx_macro.xacro"/>
 
@@ -20,6 +20,19 @@
 
   <!-- 桌子：长边沿 X (1.20m)，短边沿 Y (0.80m)，相对立柱留在长边一侧 -->
   <link name="table_link">
+    <inertial>
+      <origin xyz="0 0 0.65" rpy="0 0 0"/>
+      <mass value="30.0"/>
+      <inertia ixx="2.5" ixy="0.0" ixz="0.0" iyy="4.5" iyz="0.0" izz="6.0"/>
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0.725" rpy="0 0 0"/>
+      <geometry><box size="1.20 0.80 0.05"/></geometry>
+    </collision>
+    <collision><origin xyz=" 0.54  0.34 0.35" rpy="0 0 0"/><geometry><cylinder radius="0.03" length="0.70"/></geometry></collision>
+    <collision><origin xyz=" 0.54 -0.34 0.35" rpy="0 0 0"/><geometry><cylinder radius="0.03" length="0.70"/></geometry></collision>
+    <collision><origin xyz="-0.54  0.34 0.35" rpy="0 0 0"/><geometry><cylinder radius="0.03" length="0.70"/></geometry></collision>
+    <collision><origin xyz="-0.54 -0.34 0.35" rpy="0 0 0"/><geometry><cylinder radius="0.03" length="0.70"/></geometry></collision>
     <visual>
       <origin xyz="0 0 0.725" rpy="0 0 0"/>
       <geometry><box size="1.20 0.80 0.05"/></geometry>
@@ -44,7 +57,8 @@
     joint_limits_parameters_file="$(find ur_description)/config/ur10e/joint_limits.yaml"
     kinematics_parameters_file="$(find ur_description)/config/ur10e/default_kinematics.yaml"
     physical_parameters_file="$(find ur_description)/config/ur10e/physical_parameters.yaml"
-    visual_parameters_file="$(find ur_description)/config/ur10e/visual_parameters.yaml">
+    visual_parameters_file="$(find ur_description)/config/ur10e/visual_parameters.yaml"
+    sim_gazebo="true">
     <origin xyz="0 0 0.75" rpy="0 0 0"/>
   </xacro:ur_robot>
 
@@ -54,4 +68,9 @@
     <child link="right_hand_root"/>
     <origin xyz="0 0 0.01" rpy="0 0 0"/>
   </joint>
+  <gazebo>
+    <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+      <parameters>$(find tabletop_scene)/config/ros2_controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
 </robot>

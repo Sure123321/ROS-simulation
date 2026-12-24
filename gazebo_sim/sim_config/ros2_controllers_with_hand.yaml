@@ -1,0 +1,50 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 500
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    joint_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    hand_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+joint_trajectory_controller:
+  ros__parameters:
+    joints:
+      - ur10e_shoulder_pan_joint
+      - ur10e_shoulder_lift_joint
+      - ur10e_elbow_joint
+      - ur10e_wrist_1_joint
+      - ur10e_wrist_2_joint
+      - ur10e_wrist_3_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+
+hand_controller:
+  ros__parameters:
+    joints:
+      - right_wrist_yaw_joint
+      - right_hand_base_joint
+      - right_thumb_1_joint
+      - right_thumb_2_joint
+      - right_thumb_3_joint
+      - right_thumb_4_joint
+      - right_index_1_joint
+      - right_index_2_joint
+      - right_middle_1_joint
+      - right_middle_2_joint
+      - right_ring_1_joint
+      - right_ring_2_joint
+      - right_little_1_joint
+      - right_little_2_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity

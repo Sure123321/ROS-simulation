@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="world_axes">
+    <static>true</static>
+    <pose>0 0 0.75 0 0 3.1415926</pose>
+    <link name="axes_link">
+      <!-- +X 轴：红色（沿 X 正方向伸出 0.6m） -->
+      <visual name="x_axis">
+        <pose>0.3 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder><radius>0.01</radius><length>0.6</length></cylinder>
+        </geometry>
+        <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+      </visual>
+      <visual name="x_tip">
+        <pose>0.62 0 0 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+        <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material>
+      </visual>
+
+      <!-- +Y 轴：绿色（沿 Y 正方向伸出 0.6m） -->
+      <visual name="y_axis">
+        <pose>0 0.3 0 1.5707963 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.01</radius><length>0.6</length></cylinder>
+        </geometry>
+        <material><ambient>0 1 0 1</ambient><diffuse>0 1 0 1</diffuse></material>
+      </visual>
+      <visual name="y_tip">
+        <pose>0 0.62 0 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+        <material><ambient>0 1 0 1</ambient><diffuse>0 1 0 1</diffuse></material>
+      </visual>
+
+      <!-- +Z 轴：蓝色（沿 Z 正方向伸出 0.6m） -->
+      <visual name="z_axis">
+        <pose>0 0 0.3 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.01</radius><length>0.6</length></cylinder>
+        </geometry>
+        <material><ambient>0 0 1 1</ambient><diffuse>0 0 1 1</diffuse></material>
+      </visual>
+      <visual name="z_tip">
+        <pose>0 0 0.62 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+        <material><ambient>0 0 1 1</ambient><diffuse>0 0 1 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>
