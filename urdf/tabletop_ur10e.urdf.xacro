@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<robot name="tabletop_ur10e_workcell" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
+  <xacro:include filename="$(find rh56dfx_description)/urdf/rh56dfx_macro.xacro"/>
+
+  <material name="wood_top"><color rgba="0.76 0.56 0.30 1.0"/></material>
+  <material name="wood_trim"><color rgba="0.55 0.37 0.18 1.0"/></material>
+  <material name="metal_dark"><color rgba="0.22 0.24 0.27 1.0"/></material>
+  <material name="pillar_steel"><color rgba="0.48 0.52 0.58 1.0"/></material>
+
+  <link name="world"/>
+
+  <!-- 基准原点：圆柱立柱在 (0, 0, 0) -->
+  <link name="pedestal_link">
+    <visual><origin xyz="0 0 0.015" rpy="0 0 0"/><geometry><cylinder radius="0.22" length="0.03"/></geometry><material name="metal_dark"/></visual>
+    <visual><origin xyz="0 0 0.375" rpy="0 0 0"/><geometry><cylinder radius="0.11" length="0.72"/></geometry><material name="pillar_steel"/></visual>
+    <visual><origin xyz="0 0 0.740" rpy="0 0 0"/><geometry><cylinder radius="0.14" length="0.02"/></geometry><material name="metal_dark"/></visual>
+  </link>
+  <joint name="world_to_pedestal" type="fixed"><parent link="world"/><child link="pedestal_link"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+
+  <!-- 桌子：长边沿 X (1.20m)，短边沿 Y (0.80m)，相对立柱留在长边一侧 -->
+  <link name="table_link">
+    <visual>
+      <origin xyz="0 0 0.725" rpy="0 0 0"/>
+      <geometry><box size="1.20 0.80 0.05"/></geometry>
+      <material name="wood_top"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.685" rpy="0 0 0"/>
+      <geometry><box size="1.12 0.72 0.03"/></geometry>
+      <material name="wood_trim"/>
+    </visual>
+    <visual><origin xyz=" 0.54  0.34 0.35" rpy="0 0 0"/><geometry><cylinder radius="0.03" length="0.70"/></geometry><material name="metal_dark"/></visual>
+    <visual><origin xyz=" 0.54 -0.34 0.35" rpy="0 0 0"/><geometry><cylinder radius="0.03" length="0.70"/></geometry><material name="metal_dark"/></visual>
+    <visual><origin xyz="-0.54  0.34 0.35" rpy="0 0 0"/><geometry><cylinder radius="0.03" length="0.70"/></geometry><material name="metal_dark"/></visual>
+    <visual><origin xyz="-0.54 -0.34 0.35" rpy="0 0 0"/><geometry><cylinder radius="0.03" length="0.70"/></geometry><material name="metal_dark"/></visual>
+  </link>
+  <joint name="world_to_table" type="fixed"><parent link="world"/><child link="table_link"/><origin xyz="0 -0.62 0" rpy="0 0 0"/></joint>
+
+  <xacro:ur_robot
+    name="ur10e"
+    tf_prefix="ur10e_"
+    parent="pedestal_link"
+    joint_limits_parameters_file="$(find ur_description)/config/ur10e/joint_limits.yaml"
+    kinematics_parameters_file="$(find ur_description)/config/ur10e/default_kinematics.yaml"
+    physical_parameters_file="$(find ur_description)/config/ur10e/physical_parameters.yaml"
+    visual_parameters_file="$(find ur_description)/config/ur10e/visual_parameters.yaml">
+    <origin xyz="0 0 0.75" rpy="0 0 0"/>
+  </xacro:ur_robot>
+
+  <xacro:rh56dfx_hand side="right" prefix="right_"/>
+  <joint name="ur10e_tool0_to_right_hand_root" type="fixed">
+    <parent link="ur10e_tool0"/>
+    <child link="right_hand_root"/>
+    <origin xyz="0 0 0.01" rpy="0 0 0"/>
+  </joint>
+</robot>

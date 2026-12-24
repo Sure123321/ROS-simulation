@@ -3,9 +3,9 @@ set -e
 
 pkill -f "robot_state_publisher|joint_state_publisher|rviz2|hold_all_joints_pose" || true
 source /opt/ros/humble/setup.bash
-source ~/arm_lab_ws/install/setup.bash
+source /home/sure3334/ros2_ws/install/setup.bash
 
-xacro ~/arm_lab_ws/src/tabletop_scene/urdf/tabletop_ur5e.urdf.xacro > /tmp/tabletop_ur5e.urdf
+xacro /home/sure3334/ros2_ws/src/ROS-simulation/urdf/tabletop_ur5e.urdf.xacro > /tmp/tabletop_ur5e.urdf
 
 python3 - <<'PY'
 import math, subprocess, time, textwrap, xml.etree.ElementTree as ET
@@ -186,7 +186,7 @@ rsp = subprocess.Popen([
 time.sleep(0.5)
 holder = subprocess.Popen(["python3", "/tmp/hold_init_pose.py"])
 rviz = subprocess.Popen([
-    "rviz2", "-d", "/home/sure/arm_lab_ws/src/tabletop_scene/rviz/tabletop_view.rviz"
+    "rviz2", "-d", "/home/sure3334/ros2_ws/src/ROS-simulation/rviz/tabletop_view.rviz"
 ])
 try:
     rviz.wait()
